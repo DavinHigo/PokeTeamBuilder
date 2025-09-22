@@ -10,7 +10,7 @@ export default function PokemonSearch() {
     const { team, setTeam } = useContext(AppContext);
 
 
-    // Fetch all Pokémon on mount
+    // Fetch all Pokémon names on mount
     React.useEffect(() => {
         fetch("https://pokeapi.co/api/v2/pokemon?limit=100000")
             .then(res => res.json())
@@ -35,7 +35,7 @@ export default function PokemonSearch() {
         return name.split('-').map(part => part.charAt(0).toUpperCase() + part.slice(1)).join('-');
     };
 
-    // Handle Pokémon selection
+    // Handle Pokémon selection and fetch its types
     const handlePokemonSelect = async (pokemon) => {
         try {
             const res = await fetch(pokemon.url);

@@ -7,15 +7,18 @@ import AppContext from './Context'
 import Pokemon from './models/Pokemon.js';
 
 function App() {
+
+  // State for managing the team of Pokémon
   const [team, setTeam] = useState([]);
-  
+
   return (
     <>
 
       <h1 className="font-bold text-xl">PokeTeam Builder</h1>
 
-      {/* Context Provider for sharing state/data */}
-      <AppContext.Provider value={{ team, setTeam }}> {/* Provide team and setTeam to the context (everything within this provider will have access to these values) */}
+      {/* Context Provider for sharing state/data, provides team and setTeam 
+      (everything within this provider will have access to these values) */}
+      <AppContext.Provider value={{ team, setTeam }}> 
         <div className="row-3">
           <div className="grid grid-cols-3 grid-flow-row h-20/100 mt-10 border-black w-full border-2 p-4 rounded-lg flex justify-center items-center gap-4">
             <PokeCard />
