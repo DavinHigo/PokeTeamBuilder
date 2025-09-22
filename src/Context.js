@@ -1,6 +1,7 @@
 import { createContext } from "react";
 import Pokemon from "./models/Pokemon";
 
-const AppContext = createContext(Array(6).fill(new Pokemon()));
+const initialTeam = Array(6).fill(null).map(() => new Pokemon("", ["", ""]));
+const AppContext = createContext(initialTeam);
 
 export default AppContext;

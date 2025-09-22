@@ -1,6 +1,6 @@
 export default class Pokemon {
-  constructor(name, type) {
+  constructor(name = "", type = []) {
     this.name = name;
-    this.type = type;
+    this.type = type; 
   }
 }
