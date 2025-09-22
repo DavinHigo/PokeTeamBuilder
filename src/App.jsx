@@ -7,8 +7,8 @@ import AppContext from './Context'
 import Pokemon from './models/Pokemon.js';
 
 function App() {
-  const [team, setTeam] = useState(Array(6).fill(null).map(() => new Pokemon())); // Initialize with 6 empty Pokémon slots
-
+  const [team, setTeam] = useState([]);
+  
   return (
     <>
 
