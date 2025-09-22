@@ -1,10 +1,13 @@
 
-import React from "react";
+import React, { useContext } from "react";
+import AppContext from './Context';
 
 export default function PokemonSearch() {
     const [searchTerm, setSearchTerm] = React.useState("");
     const [filteredPokemon, setFilteredPokemon] = React.useState([]);
     const [allPokemon, setAllPokemon] = React.useState([]);
+    const { team, setTeam } = useContext(AppContext);
+
 
     // Fetch all Pokémon on mount
     React.useEffect(() => {
@@ -33,7 +36,18 @@ export default function PokemonSearch() {
 
     // Handle Pokémon selection
     const handlePokemonSelect = (pokemon) => {
+        
+        // Find the first empty slot (null) in the team array
+        const emptyIndex = team.findIndex(p => p.name === null);
+        if (emptyIndex !== -1) {
+            const newTeam = [...team];
+            newTeam[emptyIndex].name = pokemon.name;
+            newTeam[emptyIndex].types = []; // add get type func later
+            setTeam(newTeam);
+        }
+
         console.log("Selected Pokémon:", pokemon);
+        console.log("Current Team:", team);
     };
 
     return (
