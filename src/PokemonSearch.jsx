@@ -1,6 +1,7 @@
 
 import React, { useContext } from "react";
 import AppContext from './Context';
+import Pokemon from './models/Pokemon.js';
 
 export default function PokemonSearch() {
     const [searchTerm, setSearchTerm] = React.useState("");
@@ -35,19 +36,21 @@ export default function PokemonSearch() {
     };
 
     // Handle Pokémon selection
-    const handlePokemonSelect = (pokemon) => {
-        
-        // Find the first empty slot (null) in the team array
-        const emptyIndex = team.findIndex(p => p.name === null);
-        if (emptyIndex !== -1) {
-            const newTeam = [...team];
-            newTeam[emptyIndex].name = pokemon.name;
-            newTeam[emptyIndex].types = []; // add get type func later
-            setTeam(newTeam);
-        }
+    const handlePokemonSelect = async (pokemon) => {
+        try {
+            const res = await fetch(pokemon.url);
+            const data = await res.json();
+            const types = data.types.map(t => t.type.name);
+            console.log("Types:", types);
 
-        console.log("Selected Pokémon:", pokemon);
-        console.log("Current Team:", team);
+            if (team.length < 6) {
+                setTeam([...team, new Pokemon(pokemon.name, types)]);
+            }
+            console.log("Selected Pokémon:", pokemon);
+            console.log("Current Team:", team);
+        } catch (error) {
+            console.error("Error fetching Pokémon details:", error);
+        }
     };
 
     return (
