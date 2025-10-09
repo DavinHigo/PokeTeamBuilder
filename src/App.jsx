@@ -1,5 +1,5 @@
 import { useState, useContext } from 'react'
-import './App.css'
+// Removed unused CSS import; all styles are now in index.css
 import PokeCard from './PokeCard'
 import TypeCoverage from './TypeCoverage'
 import PokemonSearch from './PokemonSearch'
@@ -19,21 +19,16 @@ function App() {
       {/* Context Provider for sharing state/data, provides team and setTeam 
       (everything within this provider will have access to these values) */}
       <AppContext.Provider value={{ team, setTeam }}> 
-        <div className="row-3">
-          <div className="grid grid-cols-3 grid-flow-row h-20/100 mt-10 border-black w-full border-2 p-4 rounded-lg flex justify-center items-center gap-4">
-            <PokeCard />
-            <PokeCard />
-            <PokeCard />
-            <PokeCard />
-            <PokeCard />
-            <PokeCard />
+        <div className="app-grid">
+          <div className="cards">
+            {team.map((pokemon, index) => (
+              <PokeCard key={index} index={index} name={pokemon.name} />
+            ))}
           </div>
-
-          <div className="h-60/100 mt-5 border-black w-full border-2 p-4 rounded-lg flex justify-center items-center gap-4">
+          <div className="type">
             <TypeCoverage />
           </div>
-
-          <div className="h-20/100 mt-5 border-black w-full border-2 p-4 rounded-lg flex justify-center items-center gap-4">
+          <div className="search">
             <PokemonSearch />
           </div>
         </div>
