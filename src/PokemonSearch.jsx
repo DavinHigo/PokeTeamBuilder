@@ -41,10 +41,11 @@ export default function PokemonSearch() {
             const res = await fetch(pokemon.url);
             const data = await res.json();
             const types = data.types.map(t => t.type.name);
+            const image = data.sprites.front_default;
             console.log("Types:", types);
 
             if (team.length < 6) {
-                setTeam([...team, new Pokemon(pokemon.name, types)]);
+                setTeam([...team, new Pokemon(pokemon.name, types, image)]);
             }
             console.log("Selected Pokémon:", pokemon);
             console.log("Current Team:", team);
@@ -55,25 +56,25 @@ export default function PokemonSearch() {
 
     return (
         <>
-            <div className="row-2 w-full">
+            <div className="pokemon-search">
 
                 {/* Search Input */}
-                <div className="w-full h-32 flex justify-center items-center">
+                <div className="pokemon-search-input">
                     <input
                         type="text"
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
                         placeholder="Search Pokémon"
-                        className="border border-gray-300 rounded-md p-2 w-full"
+                        className="pokemon-search-box"
                     />
                 </div>
 
                 {/* Scrollable Dropdown */}
-                <div className="w-full h-48 overflow-y-auto">
+                <div className="pokemon-search-dropdown">
                     {filteredPokemon.length > 0 &&
                         <ul>
                             {filteredPokemon.map(pokemon => (
-                                <button className="w-full mt-1 p-2 border-b border-gray-200" key={pokemon.name} onClick={() => handlePokemonSelect(pokemon)}>
+                                <button className="pokemon-search-result" key={pokemon.name} onClick={() => handlePokemonSelect(pokemon)}>
                                     {capitalizeName(pokemon.name)}
                                 </button>
                             ))}
